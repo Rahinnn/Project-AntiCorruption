@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anti-Corruption Initiative</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mina:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: black;
+      font-family: 'Mina', sans-serif;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: black;
+    }
+
+    .hover-shadow:hover {
+      box-shadow: rgba(0, 0, 0, 0.09) 0px 2px 1px,
+        rgba(0, 0, 0, 0.09) 0px 4px 2px,
+        rgba(0, 0, 0, 0.09) 0px 8px 4px,
+        rgba(102, 89, 89, 0.09) 0px 16px 8px,
+        rgba(0, 0, 0, 0.09) 0px 32px 16px;
+    }
+
+    .nav-shadow {
+      box-shadow: rgb(28, 28, 28) 4px 4px 4px 0px inset,
+        rgba(0, 0, 0, 0.5) 0px 0px 1px 1px inset;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(to right, #000000, #e74c3c);
+    }
+
+    .glass-morphism {
+      background-color: transparent;
+      backdrop-filter: blur(20px);
+      background-image: linear-gradient(120deg,
+          rgba(255, 255, 255, 0.3),
+          rgba(0, 0, 0, 0.2));
+    }
+
+    .glare-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid whitesmoke;
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glare-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(43, 43, 43, 0.3), transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .glare-card:hover::before {
+      opacity: 1;
+    }
+
+    .glare-card:hover {
+      box-shadow: 5px 5px 0px 0px rgba(109, 40, 217);
+    }
+
+    /* Vanguard Section Styles */
+    .vanguard-section {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      min-height: 100vh;
+    }
+
+    .vanguard-section .swiper {
+      width: 100%;
+      max-width: 500px;
+      padding: 1rem 0;
+    }
+
+    .vanguard-section .slider-container,
+    .vanguard-section .match-slider {
+      width: 100%;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .vanguard-section .match-slider {
+      height: 100%;
+      min-height: 260px;
+    }
+
+    .vanguard-section .swiper-slide {
+      width: 260px;
+      height: 260px;
+      background: white;
+      border-radius: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .vanguard-section .swiper-slide .agent-avatar {
+      width: 60px;
+      height: 60px;
+      background-color: #e5e7eb;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #6b7280;
+      margin-bottom: 0.5rem;
+    }
+
+    .vanguard-section .swiper-slide p {
+      color: #1f2937;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+    }
+
+    .vanguard-section .swiper-pagination-bullet {
+      background: white;
+      opacity: 0.7;
+    }
+
+    .vanguard-section .swiper-pagination-bullet-active {
+      background: #e74c3c;
+    }
+
+    .vanguard-section .description-container {
+      max-width: 500px;
+      padding: 1.5rem;
+    }
+
+    .vanguard-section .description-container h3 {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .vanguard-section .description-container p {
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    /* Success Stories Swiper Styles */
+    .successSwiper {
+      width: 100%;
+      padding: 10px 0;
+    }
+
+    .successSwiper .swiper-slide {
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: auto;
+    }
+
+    .successSwiper .swiper-pagination-bullet {
+      background: #fff;
+      opacity: 0.5;
+    }
+
+    .successSwiper .swiper-pagination-bullet-active {
+      background: #FFD700;
+      opacity: 1;
+    }
+
+    .successSwiper .swiper-button-next,
+    .successSwiper .swiper-button-prev {
+      color: #FFD700;
+      display: none;
+    }
+
+    /* Why Trust Us Section Styles */
+    .why-trust-us {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .why-trust-us .w-[90%] {
+      width: 90%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .why-trust-us .grid {
+      height: auto;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .why-trust-us .glass-morphism {
+      min-height: 150px;
+      height: auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0.5rem;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .why-trust-us .rounded-lg {
+      border-radius: 0.5rem;
+    }
+
+    /* Live Statistics Section Styles */
+    .live-statistics {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .live-statistics .w-[90%] {
+      width: 90%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .live-statistics .grid {
+      height: auto;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .live-statistics .glass-morphism {
+      min-height: 120px;
+      height: auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0.5rem;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .live-statistics放置
+
+    .live-statistics .rounded-lg {
+      border-radius: 0.5rem;
+    }
+
+    /* Footer Styles */
+    .footer {
+      background: linear-gradient(180deg, rgba(28, 28, 28, 0.8) 0%, rgba(0, 0, 0, 0.9) 100%);
+      padding: 2rem 1rem;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid #ff0000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 -2px 10px rgba(255, 0, 0, 0.3);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .footer-section h3 {
+      color: #ffffff;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      position: relative;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+    }
+
+    .footer-section h3::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 30px;
+      height: 2px;
+      background: #ff0000;
+      transition: width 0.3s ease;
+    }
+
+    .footer-section:hover h3::after {
+      width: 50px;
+    }
+
+    .footer-section p,
+    .footer-section ul li a {
+      color: #b0b0b0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-section ul li a {
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section ul li a:hover {
+      color: #ff0000;
+      text-shadow: 0 0 3px rgba(255, 0, 0, 0.5);
+    }
+
+    .newsletter form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .newsletter input[type="email"] {
+      padding: 0.6rem;
+      background: #1c1c1c;
+      border: 1px solid #ff0000;
+      color: #ffffff;
+      border-radius: 5px;
+      width: 100%;
+      max-width: 250px;
+      font-size: 0.9rem;
+    }
+
+    .newsletter button {
+      padding:  felici0.6rem 1.2rem;
+      background: #ff0000;
+      border: none;
+      color: #ffffff;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .newsletter button:hover {
+      background: #cc0000;
+      box-shadow: 0 0 8px rgba(255, 0, 0, 0.6);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-icons a {
+      color: #b0b0b0;
+      font-size: 1.2rem;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: #ff0000;
+      transform: translateY(-3px);
+      text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(255, 0, 0, 0.2);
+      font-size: 0.8rem;
+      color: #b0b0b0;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.1), transparent);
+      animation: scan 8s linear infinite;
+    }
+
+    @keyframes scan {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    /* Responsive Footer Styles */
+    @media (max-width: 1024px) {
+      .footer-content {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-section h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .newsletter form {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .newsletter input[type="email"] {
+        max-width: 100%;
+      }
+
+      .social-icons {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer {
+        padding: 1.5rem 0.75rem;
+      }
+
+      .footer-section h3 {
+        font-size: 1rem;
+      }
+
+      .footer-section p,
+      .footer-section ul li a {
+        font-size: 0.85rem;
+      }
+
+      .newsletter input[type="email"],
+      .newsletter button {
+        padding: 0.5rem;
+      }
+
+      .footer-bottom {
+        font-size: 0.75rem;
+      }
+    }
+
+    /* Responsive Vanguard Section */
+    @media (max-width: 768px) {
+      .vanguard-section {
+        padding: 0.5rem;
+      }
+
+      .vanguard-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .vanguard-section .swiper {
+        max-width: 300px;
+      }
+
+      .vanguard-section .slider-container,
+      .vanguard-section .match-slider {
+        min-height: 220px;
+      }
+
+      .vanguard-section .swiper-slide {
+        width: 220px;
+        height: 220px;
+        padding: 0.75rem;
+      }
+
+      .vanguard-section .swiper-slide .agent-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 1.25rem;
+      }
+
+      .vanguard-section .swiper-slide p {
+        font-size: 0.8rem;
+        -webkit-line-clamp: 3;
+      }
+
+      .vanguard-section .description-container h3 {
+        font-size: 1.5rem;
+      }
+
+      .vanguard-section .description-container p {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- BACKGROUND ANIMATION -->
+  <canvas id="bubbleCanvas"></canvas>
+  <!-- BACKGROUND ANIMATION -->
+
+  <!-- HEADER -->
+  <header id="sticky-header" class="sticky top-0 z-50 transition-transform duration-300">
+    <div class="relative mx-auto mt-5 z-50 w-[90%]">
+      <nav
+        class="grid grid-cols-[80%_20%] rounded-xl border bg-slate-300 px-4 nav-shadow md:grid-cols-[10%_50%_10%_10%_20%] py-4">
+        <div class="grid rounded-xl items-center justify-start md:justify-center">
+          <a href="#" class="grid items-center justify-start md:justify-center rounded-xl">
+            <img src="./assets/webs.png" alt="Logo"
+              class="rounded-xl object-contain w-[50px] sm:w-[60px] md:w-[80px] lg:w-[100px] xl:w-[120px] 2xl:w-[140px] 3xl:w-[160px]" />
+          </a>
+        </div>
+        <div class="hidden md:flex items-center justify-center w-full rounded-xl min-w-0">
+          <ul
+            class="flex flex-wrap justify-center items-center gap-1 sm:gap-2 md:gap-3 lg:gap-4 xl:gap-5 2xl:gap-6 min-w-0">
+            <li class="shrink-0 rounded-xl hover-shadow transition duration-300">
+              <a href="#home" data-translate="nav-home"
+                class="grid place-items-center rounded-xl hover:bg-black hover:text-white duration-300 px-2 py-1 sm:px-3 sm:py-1 md:px-3.5 md:py-1.5 lg:px-4 lg:py-2 text-[0.625rem] sm:text-[0.75rem] md:text-[0.875rem] lg:text-[1rem] xl:text-[1.125rem] 2xl:text-[1.25rem] font-medium text-center">
+                Home
+              </a>
+            </li>
+            <li class="shrink-0 rounded-xl hover-shadow transition duration-300">
+              <a href="#about" data-translate="nav-about"
+                class="grid place-items-center rounded-xl hover:bg-black hover:text-white duration-300 px-2 py-1 sm:px-3 sm:py-1 md:px-3.5 md:py-1.5 lg:px-4 lg:py-2 text-[0.625rem] sm:text-[0.75rem] md:text-[0.875rem] lg:text-[1rem] xl:text-[1.125rem] 2xl:text-[1.25rem] font-medium text-center">
+                About
+              </a>
+            </li>
+            <li class="shrink-0 rounded-xl hover-shadow transition duration-300">
+              <a href="#services" data-translate="nav-services"
+                class="grid place-items-center rounded-xl hover:bg-black hover:text-white duration-300 px-2 py-1 sm:px-3 sm:py-1 md:px-3.5 md:py-1.5 lg:px-4 lg:py-2 text-[0.625rem] sm:text-[0.75rem] md:text-[0.875rem] lg:text-[1rem] xl:text-[1.125rem] 2xl:text-[1.25rem] font-medium text-center">
+                Services
+              </a>
+            </li>
+            <li class="shrink-0 rounded-xl hover-shadow transition duration-300">
+              <a href="#contact" data-translate="nav-contact"
+                class="grid place-items-center rounded-xl hover:bg-black hover:text-white duration-300 px-2 py-1 sm:px-3 sm:py-1 md:px-3.5 md:py-1.5 lg:px-4 lg:py-2 text-[0.625rem] sm:text-[0.75rem] md:text-[0.875rem] lg:text-[1rem] xl:text-[1.125rem] 2xl:text-[1.25rem] font-medium text-center">
+                Contact
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="hidden items-center justify-center rounded-xl md:flex">
+          <span id="language-toggle-desktop" data-translate="language-toggle"
+            class="grid cursor-pointer gradient-bg text-white rounded-xl hover:bg-gray-200 text-[0.75rem] md:text-[0.875rem] lg:text-[1rem] xl:text-[1.125rem] 2xl:text-[1.25rem] 3xl:text-[1.375rem] py-2 w-full md:w-3/4 lg:w-8/12 xl:w-10/12 text-center hover-shadow duration-500">
+            English
+          </span>
+        </div>
+        <div class="hidden items-center justify-center rounded-xl md:flex">
+          <span
+            class="grid justify-items-center items-center cursor-pointer gradient-bg text-white rounded-xl hover:bg-gray-200 text-[0.75rem] md:text-[0.875rem] lg:text-[1rem] xl:text-[1.125rem] 2xl:text-[1.25rem] 3xl:text-[1.375rem] py-3 w-full md:w-3/4 lg:w-8/12 xl:w-10/12 hover-shadow duration-500">
+            <i class="fa-solid fa-moon"></i>
+          </span>
+        </div>
+        <div class="hidden items-center justify-center rounded-xl md:flex">
+          <button
+            class="grid w-9/12 grid-cols-[30%_70%] items-center justify-center rounded-xl border-2 border-dotted border-yellow-400 bg-[url(/assets/1edcb80b31a81a2fb22b5da28a09f3a0.gif)] hover-shadow duration-500">
+            <img src="./assets/join the revolution.jpeg" alt=""
+              class="aspect-square h-full w-full rounded-bl-xl rounded-tl-xl" />
+            <span data-translate="join-button"
+              class="rounded-br-xl rounded-tr-xl font-bold text-white text-[0.5rem] md:text-[0.6rem] lg:text-[0.75rem] xl:text-[0.875rem] 2xl:text-[1rem] 3xl:text-[1.25rem]">
+              Join The Revolution
+            </span>
+          </button>
+        </div>
+        <div class="grid items-center justify-end rounded-xl border border-transparent md:hidden">
+          <button id="hamburger-btn" class="grid items-center justify-end rounded-br-xl rounded-tr-xl">
+            <span class="grid items-center justify-end text-xl">
+              <i class="fa-solid fa-bars-staggered"></i>
+            </span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!-- HEADER -->
+
+  <!-- HAMBURGER MENU -->
+  <div id="hamburger-menu"
+    class="fixed inset-y-0 right-0 z-50 grid w-4/6 grid-rows-[10%_75%_10%_5%] transform translate-x-full rounded-l-xl border-l border-white/20 bg-white/10 backdrop-blur-md transition-transform duration-300 ease-in-out">
+    <div class="grid justify-items-end rounded-tl-xl border-x border-t p-8">
+      <button id="close-btn" class="cursor-pointer rounded bg-white p-3 border">
+        <i class="fa-solid fa-xmark text-2xl text-red-600"></i>
+      </button>
+    </div>
+    <div class="grid items-center border-x">
+      <ul>
+        <li class="my-8 mt-0 rounded-xl">
+          <a href="#home" data-translate="nav-home"
+            class="grid justify-items-center py-4 text-lg font-mono text-white hover:text-yellow-400">Home</a>
+        </li>
+        <li class="my-8 rounded-xl">
+          <a href="#about" data-translate="nav-about"
+            class="grid justify-items-center py-4 text-lg font-mono text-white hover:text-yellow-400">About</a>
+        </li>
+        <li class="my-8 rounded-xl">
+          <a href="#services" data-translate="nav-services"
+            class="grid justify-items-center py-4 text-lg font-mono text-white hover:text-yellow-400">Services</a>
+        </li>
+        <li class="mb-0 my-8 rounded-xl">
+          <a href="#contact" data-translate="nav-contact"
+            class="grid justify-items-center py-4 text-lg font-mono text-white hover:text-yellow-400">Contact</a>
+        </li>
+      </ul>
+    </div>
+    <div class="grid items-center border-x px-4">
+      <div class="grid grid-cols-2 gap-2">
+        <button id="language-toggle-mobile" data-translate="language-toggle" class="rounded bg-gray-200 px-4 py-2 text-black hover:bg-gray-300">বাংলা / English</button>
+        <button class="flex items-center justify-center rounded bg-gray-200 hover:bg-gray-300">
+          <span class="text-xl">
+            <i class="fa-solid fa-moon"></i>
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="grid justify-items-center items-center rounded-bl-xl border text-xs text-green-500" data-translate="hamburger-footer">
+      © A movement by the people, for the people.
+    </div>
+  </div>
+  <!-- HAMBURGER MENU -->
+
+  <!-- BANNER SECTION -->
+  <section class="relative flex items-center justify-center min-h-screen w-full text-white">
+    <div
+      class="relative z-10 w-[90%] max-w-[640px] bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl px-6 py-8 sm:px-8 sm:py-10 md:px-10 md:py-12 lg:px-12 lg:py-14 flex flex-col items-center justify-center text-center">
+      <h1 class="font-extrabold leading-tight text-5xl" data-translate="banner-title">
+        Unite for a Transparent Future
+      </h1>
+      <p class="mt-4 text-gray-300 font-medium text-sm sm:text-base md:text-lg lg:text-xl 2xl:text-2xl" data-translate="banner-subtitle">
+        Empowering every voice to stand against corruption.
+      </p>
+      <div class="mt-6">
+        <a href="login.html" data-translate="banner-button"
+          class="inline-block rounded-full bg-red-600 hover:bg-red-700 transition px-6 py-3 text-sm sm:text-base md:text-lg lg:text-xl 2xl:text-2xl font-semibold shadow-lg">
+          Join The Movement
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- BANNER SECTION -->
+
+  <!-- MOTTO SECTION -->
+  <section
+    class="relative z-10 py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32 px-6 sm:px-10 md:px-16 lg:px-24 xl:px-32 2xl:px-40 text-white">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-center text-5xl font-bold mb-12" data-translate="motto-title">What's Our Motto?</h2>
+      <div class="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          class="glare-card p-6 sm:p-8 md:p-10 rounded-xl text-center min-h-[300px] flex flex-col justify-center items-center hover:scale-105 transition duration-300">
+          <div class="text-4xl mb-4 text-yellow-300">
+            <i class="fa-solid fa-user-secret"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-4" data-translate="motto-anonymity-title">Anonymity Above All</h3>
+          <p class="text-sm sm:text-base text-gray-200" data-translate="motto-anonymity-text">
+            We protect the identity of every whistleblower. Your voice matters and your privacy is our duty.
+          </p>
+        </div>
+        <div
+          class="glare-card p-6 sm:p-8 md:p-10 rounded-xl text-center min-h-[300px] flex flex-col justify-center items-center hover:scale-105 transition duration-300">
+          <div class="text-4xl mb-4 text-yellow-300">
+            <i class="fa-solid fa-mask"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-4" data-translate="motto-unmasking-title">Unmasking the Shadows</h3>
+          <p class="text-sm sm:text-base text-gray-200" data-translate="motto-unmasking-text">
+            We uncover the hidden layers of corruption with vigilance, transparency, and people's power.
+          </p>
+        </div>
+        <div
+          class="glare-card p-6 sm:p-8 md:p-10 rounded-xl text-center min-h-[300px] flex flex-col justify-center items-center hover:scale-105 transition duration-300 md:col-span-2 md:justify-self-center lg:col-span-1 lg:justify-self-auto">
+          <div class="text-4xl mb-4 text-yellow-300">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-4" data-translate="motto-accountability-title">Accountability Without Fear</h3>
+          <p class="text-sm sm:text-base text-gray-200" data-translate="motto-accountability-text">
+            No act goes unnoticed. We stand together to ensure justice without compromise.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- MOTTO SECTION -->
+
+  <!-- CORRUPTION RATE SECTION -->
+  <section
+    class="relative z-10 py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32 px-6 sm:px-10 md:px-16 lg:px-24 xl:px-32 2xl:px-40 text-white">
+    <div class="max-w-7xl mx-auto gradient-border">
+      <h2 class="text-center text-5xl font-bold mb-12" data-translate="corruption-title">
+        Rate of Corruption in BD
+      </h2>
+      <div id="corruptionChart" class="max-w-4xl mx-auto rounded-3xl p-6 backdrop-blur-md bg-white/10"
+        style="min-height: 400px;"></div>
+    </div>
+  </section>
+  <!-- CORRUPTION RATE SECTION -->
+
+  <!-- HOW IT WORKS SECTION -->
+  <section
+    class="relative z-10 py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32 px-6 sm:px-10 md:px-16 lg:px-24 xl:px-32 2xl:px-40 text-white">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-center text-5xl font-bold mb-12" data-translate="how-it-works-title">How It Works</h2>
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          class="glare-card p-6 sm:p-8 rounded-xl text-center flex flex-col items-center hover:scale-105 transition duration-300">
+          <div class="text-4xl mb-4 text-yellow-300">
+            <i class="fa-solid fa-file-circle-plus"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" data-translate="how-it-works-submit-title">1. Submit Complaint</h3>
+          <p class="text-sm sm:text-base text-gray-200" data-translate="how-it-works-submit-text">
+            Use our secure, anonymous platform to submit details about corruption.
+          </p>
+        </div>
+        <div
+          class="glare-card p-6 sm:p-8 rounded-xl text-center flex flex-col items-center hover:scale-105 transition duration-300">
+          <div class="text-4xl mb-4 text-yellow-300">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" data-translate="how-it-works-verify-title">2. We Verify</h3>
+          <p class="text-sm sm:text-base text-gray-200" data-translate="how-it-works-verify-text">
+            Our trusted agents verify the complaint and ensure it meets safety criteria.
+          </p>
+        </div>
+        <div
+          class="glare-card p-6 sm:p-8 rounded-xl text-center flex flex-col items-center hover:scale-105 transition duration-300 sm:col-span-2 lg:col-span-1 lg:justify-self-center">
+          <div class="text-4xl mb-4 text-yellow-300">
+            <i class="fa-solid fa-bullhorn"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" data-translate="how-it-works-action-title">3. Take Action</h3>
+          <p class="text-sm sm:text-base text-gray-200" data-translate="how-it-works-action-text">
+            The case is made public or sent to relevant bodies to take immediate action.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- HOW IT WORKS SECTION -->
+
+  <!-- WHY TRUST US SECTION -->
+  <section
+    class="relative z-10 py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 text-white why-trust-us">
+    <div class="max-w-7xl mx-auto w-[90%] flex flex-col items-center">
+      <h2 class="text-center text-5xl font-bold mb-12" data-translate="why-trust-us-title">
+        Why Trust Us
+      </h2>
+      <div class="grid gap-4 sm:gap-6 md:gap-8 grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 w-full">
+        <div
+          class="glare-card glass-morphism p-3 sm:p-4 md:p-6 lg:p-8 rounded-lg flex flex-col items-center justify-center hover:scale-105 transition duration-300 w-full h-auto min-h-[200px]">
+          <div class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-3 sm:mb-4 text-yellow-300">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h3 class="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 text-center" data-translate="why-trust-us-encryption-title">Military-Grade
+            Encryption</h3>
+          <p class="text-xs sm:text-sm md:text-base lg:text-lg text-gray-200 text-center" data-translate="why-trust-us-encryption-text">
+            Your data is safe with our end-to-end encrypted complaint submission system.
+          </p>
+        </div>
+        <div
+          class="glare-card glass-morphism p-3 sm:p-4 md:p-6 lg:p-8 rounded-lg flex flex-col items-center justify-center hover:scale-105 transition duration-300 w-full h-auto min-h-[200px]">
+          <div class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-3 sm:mb-4 text-yellow-300">
+            <i class="fa-solid fa-eye-slash"></i>
+          </div>
+          <h3 class="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 text-center" data-translate="why-trust-us-anonymity-title">Guaranteed Anonymity
+          </h3>
+          <p class="text-xs sm:text-sm md:text-base lg:text-lg text-gray-200 text-center" data-translate="why-trust-us-anonymity-text">
+            We never reveal your identity — even we can’t see who you are.
+          </p>
+        </div>
+        <div
+          class="glare-card glass-morphism p-3 sm:p-4 md:p-6 lg:p-8 rounded-lg flex flex-col items-center justify-center hover:scale-105 transition duration-300 w-full h-auto min-h-[200px]">
+          <div class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-3 sm:mb-4 text-yellow-300">
+            <i class="fa-solid fa-users-gear"></i>
+          </div>
+          <h3 class="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 text-center" data-translate="why-trust-us-moderators-title">Trusted Moderators
+          </h3>
+          <p class="text-xs sm:text-sm md:text-base lg:text-lg text-gray-200 text-center" data-translate="why-trust-us-moderators-text">
+            Our community and team carefully handle all data with neutrality and ethics.
+          </p>
+        </div>
+        <div
+          class="glare-card glass-morphism p-3 sm:p-4 md:p-6 lg:p-8 rounded-lg flex flex-col items-center justify-center hover:scale-105 transition duration-300 w-full h-auto min-h-[200px]">
+          <div class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-3 sm:mb-4 text-yellow-300">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3 class="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 text-center" data-translate="why-trust-us-dashboard-title">Transparency
+            Dashboard</h3>
+          <p class="text-xs sm:text-sm md:text-base lg:text-lg text-gray-200 text-center" data-translate="why-trust-us-dashboard-text">
+            View real-time updates on complaints, resolutions, and progress.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- WHY TRUST US SECTION -->
+
+  <!-- LIVE STATISTICS SECTION -->
+  <section
+    class="relative z-10 py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 text-white live-statistics">
+    <div class="max-w-7xl mx-auto w-[90%] flex flex-col justify-center">
+      <h2 class="text-center text-5xl font-bold mb-12" data-translate="live-statistics-title">
+        Live Statistics
+      </h2>
+      <div class="grid gap-3 sm:gap-4 md:gap-6 lg:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full">
+        <div
+          class="glare-card glass-morphism p-3 sm:p-4 md:p-6 lg:p-8 rounded-lg flex flex-col justify-center items-center hover:scale-105 transition duration-300 w-full h-32 sm:h-40 md:h-48 lg:h-56 xl:h-64">
+          <div
+            class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-purple-500 text-center"
+            id="complaintsCount">
+            250+
+          </div>
+          <p
+            class="mt-1 sm:mt-2 md:mt-3 lg:mt-4 text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-white text-center" data-translate="live-statistics-complaints">
+            Complaints Submitted
+          </p>
+        </div>
+        <div
+          class="glare-card glass-morphism p-3 sm:p-4 md:p-6 lg:p-8 rounded-lg flex flex-col justify-center items-center hover:scale-105 transition duration-300 w-full h-32 sm:h-40 md:h-48 lg:h-56 xl:h-64">
+          <div
+            class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-purple-500 text-center"
+            id="investigationsCount">
+            87
+          </div>
+          <p
+            class="mt-1 sm:mt-2 md:mt-3 lg:mt-4 text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-white text-center" data-translate="live-statistics-investigations">
+            Investigations Underway
+          </p>
+        </div>
+        <div
+          class="glare-card glass-morphism p-3 sm:p-4 md:p-6 lg:p-8 rounded-lg flex flex-col justify-center items-center hover:scale-105 transition duration-300 sm:col-span-2 lg:col-span-1 w-full h-32 sm:h-40 md:h-48 lg:h-56 xl:h-64">
+          <div
+            class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-purple-500 text-center"
+            id="exposedCount">
+            12
+          </div>
+          <p
+            class="mt-1 sm:mt-2 md:mt-3 lg:mt-4 text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-white text-center" data-translate="live-statistics-exposed">
+            Exposed Cases
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- LIVE STATISTICS SECTION -->
+
+  <!-- VOICES FROM THE VANGUARD SECTION -->
+  <section class="vanguard-section w-full flex flex-col items-center justify-center px-4">
+    <h2 class="text-center text-5xl font-extrabold mb-12 text-white" data-translate="vanguard-title">
+      Voices from the Vanguard
+    </h2>
+    <div class="vanguard-content flex flex-col sm:flex-row gap-4 w-full max-w-6xl items-center justify-center">
+      <div class="w-full sm:w-1/2 slider-container">
+        <div class="swiper mySwiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="agent-avatar text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl">A1</div>
+              <p class="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-center" data-translate="vanguard-review-1">
+                Agent 1's review: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+                incididunt.
+              </p>
+            </div>
+            <div class="swiper-slide">
+              <div class="agent-avatar text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl">A2</div>
+              <p class="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-center" data-translate="vanguard-review-2">
+                Agent 2's review: Praesent commodo cursus magna, vel scelerisque nisl consectetur et.
+              </p>
+            </div>
+            <div class="swiper-slide">
+              <div class="agent-avatar text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl">A3</div>
+              <p class="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-center" data-translate="vanguard-review-3">
+                Agent 3's review: Curabitur blandit tempus porttitor. Integer posuere erat a ante venenatis dapibus.
+              </p>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+      <div class="description-container w-full sm:w-1/2 bg-white/10 text-white backdrop-blur-md rounded-xl flex flex-col justify-center shadow-lg match-slider">
+        <h3 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-extrabold mb-2 sm:mb-3 md:mb-4 lg:mb-6" data-translate="vanguard-subtitle">
+          Real Voices, Real Change
+        </h3>
+        <p class="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-gray-300 leading-relaxed" data-translate="vanguard-description">
+          Hear from our dedicated field agents—ordinary people courageously fighting corruption.
+          Every story is anonymous, genuine, and helps build a fairer future for all.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- VOICES FROM THE VANGUARD SECTION -->
+
+  <!-- SUCCESS STORIES SECTION -->
+  <section class="success-stories-section w-full flex flex-col items-center justify-center py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32 px-4">
+    <h2 class="text-center text-5xl font-extrabold mb-12 text-white" data-translate="success-stories-title">
+      Success Stories
+    </h2>
+    <div class="w-full max-w-6xl">
+      <div class="swiper successSwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="glare-card flex flex-col h-[300px] sm:h-[350px] md:h-[400px] rounded-xl">
+              <div class="h-1/2">
+                <img src="./assets/1.jpeg" alt="Success Story 1" class="w-full h-full object-cover rounded-t-xl" />
+              </div>
+              <div class="h-1/2 p-4 sm:p-6 flex flex-col justify-center text-center">
+                <h3 class="text-base sm:text-lg md:text-xl font-bold mb-2 text-yellow-300" data-translate="success-story-1-title">Exposing Local Fraud</h3>
+                <p class="text-xs sm:text-sm md:text-base text-gray-200" data-translate="success-story-1-text">
+                  An anonymous tip led to the exposure of a local government fraud, saving millions in public funds.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="glare-card flex flex-col h-[300px] sm:h-[350px] md:h-[400px] rounded-xl">
+              <div class="h-1/2">
+                <img src="./assets/2.jpeg" alt="Success Story 2" class="w-full h-full object-cover rounded-t-xl" />
+              </div>
+              <div class="h-1/2 p-4 sm:p-6 flex flex-col justify-center text-center">
+                <h3 class="text-base sm:text-lg md:text-xl font-bold mb-2 text-yellow-300" data-translate="success-story-2-title">Corporate Accountability</h3>
+                <p class="text-xs sm:text-sm md:text-base text-gray-200" data-translate="success-story-2-text">
+                  A whistleblower's report uncovered unethical practices in a major corporation, leading to reforms.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="glare-card flex flex-col h-[300px] sm:h-[350px] md:h-[400px] rounded-xl">
+              <div class="h-1/2">
+                <img src="./assets/3.jpeg" alt="Success Story 3" class="w-full h-full object-cover rounded-t-xl" />
+              </div>
+              <div class="h-1/2 p-4 sm:p-6 flex flex-col justify-center text-center">
+                <h3 class="text-base sm:text-lg md:text-xl font-bold mb-2 text-yellow-300" data-translate="success-story-3-title">Community Impact</h3>
+                <p class="text-xs sm:text-sm md:text-base text-gray-200" data-translate="success-story-3-text">
+                  Community reports helped shut down an illegal operation, improving local safety.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="glare-card flex flex-col h-[300px] sm:h-[350px] md:h-[400px] rounded-xl">
+              <div class="h-1/2">
+                <img src="./assets/4.jpeg" alt="Success Story 4" class="w-full h-full object-cover rounded-t-xl" />
+              </div>
+              <div class="h-1/2 p-4 sm:p-6 flex flex-col justify-center text-center">
+                <h3 class="text-base sm:text-lg md:text-xl font-bold mb-2 text-yellow-300" data-translate="success-story-4-title">Policy Change</h3>
+                <p class="text-xs sm:text-sm md:text-base text-gray-200" data-translate="success-story-4-text">
+                  Public outcry from exposed corruption led to new anti-corruption laws.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="glare-card flex flex-col h-[300px] sm:h-[350px] md:h-[400px] rounded-xl">
+              <div class="h-1/2">
+                <img src="./assets/5.jpeg" alt="Success Story 5" class="w-full h-full object-cover rounded-t-xl" />
+              </div>
+              <div class="h-1/2 p-4 sm:p-6 flex flex-col justify-center text-center">
+                <h3 class="text-base sm:text-lg md:text-xl font-bold mb-2 text-yellow-300" data-translate="success-story-5-title">Justice Served</h3>
+                <p class="text-xs sm:text-sm md:text-base text-gray-200" data-translate="success-story-5-text">
+                  A high-profile case was resolved thanks to anonymous submissions on our platform.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="glare-card flex flex-col h-[300px] sm:h-[350px] md:h-[400px] rounded-xl">
+              <div class="h-1/2">
+                <img src="./assets/6.jpeg" alt="Success Story 6" class="w-full h-full object-cover rounded-t-xl" />
+              </div>
+              <div class="h-1/2 p-4 sm:p-6 flex flex-col justify-center text-center">
+                <h3 class="text-base sm:text-lg md:text-xl font-bold mb-2 text-yellow-300" data-translate="success-story-6-title">Fraud Uncovered</h3>
+                <p class="text-xs sm:text-sm md:text-base text-gray-200" data-translate="success-story-6-text">
+                  An anonymous report exposed financial misconduct in a public office.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="glare-card flex flex-col h-[300px] sm:h-[350px] md:h-[400px] rounded-xl">
+              <div class="h-1/2">
+                <img src="./assets/7.jpeg" alt="Success Story 7" class="w-full h-full object-cover rounded-t-xl" />
+              </div>
+              <div class="h-1/2 p-4 sm:p-6 flex flex-col justify-center text-center">
+                <h3 class="text-base sm:text-lg md:text-xl font-bold mb-2 text-yellow-300" data-translate="success-story-7-title">Systemic Reform</h3>
+                <p class="text-xs sm:text-sm md:text-base text-gray-200" data-translate="success-story-7-text">
+                  A series of reports led to systemic changes in a corrupt institution.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="glare-card flex flex-col h-[300px] sm:h-[350px] md:h-[400px] rounded-xl">
+              <div class="h-1/2">
+                <img src="./assets/8.jpeg" alt="Success Story 8" class="w-full h-full object-cover rounded-t-xl" />
+              </div>
+              <div class="h-1/2 p-4 sm:p-6 flex flex-col justify-center text-center">
+                <h3 class="text-base sm:text-lg md:text-xl font-bold mb-2 text-yellow-300" data-translate="success-story-8-title">Public Accountability</h3>
+                <p class="text-xs sm:text-sm md:text-base text-gray-200" data-translate="success-story-8-text">
+                  Exposed corruption in a public project ensured accountability.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="glare-card flex flex-col h-[300px] sm:h-[350px] md:h-[400px] rounded-xl">
+              <div class="h-1/2">
+                <img src="./assets/9.jpeg" alt="Success Story 9" class="w-full h-full object-cover rounded-t-xl" />
+              </div>
+              <div class="h-1/2 p-4 sm:p-6 flex flex-col justify-center text-center">
+                <h3 class="text-base sm:text-lg md:text-xl font-bold mb-2 text-yellow-300" data-translate="success-story-9-title">Community Victory</h3>
+                <p class="text-xs sm:text-sm md:text-base text-gray-200" data-translate="success-story-9-text">
+                  Citizen reports stopped an illegal land grab, protecting local rights.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </div>
+  </section>
+  <!-- SUCCESS STORIES SECTION -->
+
+  <!-- FOOTER SECTION -->
+  <footer class="footer w-full py-6 sm:py-8 md:py-10 lg:py-12 text-white">
+    <div class="footer-content">
+      <div class="footer-section about">
+        <h3 data-translate="footer-about-title">About Us</h3>
+        <p data-translate="footer-about-text">Committed to transparency and accountability, we fight corruption with integrity and innovation.</p>
+      </div>
+      <div class="footer-section links">
+        <h3 data-translate="footer-links-title">Quick Links</h3>
+        <ul>
+          <li><a href="#report" data-translate="footer-report">Report Corruption</a></li>
+          <li><a href="#resources" data-translate="footer-resources">Resources</a></li>
+          <li><a href="#news" data-translate="footer-news">News & Updates</a></li>
+          <li><a href="#contact" data-translate="footer-contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-section contact">
+        <h3 data-translate="footer-contact-title">Contact</h3>
+        <ul>
+          <li><a href="mailto:info@anticorruption.org" data-translate="footer-email">info@anticorruption.org</a></li>
+          <li><a href="tel:+1234567890" data-translate="footer-phone">+1 (234) 567-890</a></li>
+          <li><a href="#headquarters" data-translate="footer-headquarters">Global Headquarters</a></li>
+        </ul>
+      </div>
+      <div class="footer-section newsletter">
+        <h3 data-translate="footer-newsletter-title">Newsletter</h3>
+        <p data-translate="footer-newsletter-text">Stay updated with our latest efforts against corruption.</p>
+        <form>
+          <input type="email" placeholder="Enter your email" data-translate-placeholder="footer-email-placeholder" required>
+          <button type="submit" data-translate="footer-subscribe">Subscribe</button>
+        </form>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom" data-translate="footer-bottom">
+      © 2025 Anti-Corruption Initiative. All Rights Reserved.
+    </div>
+  </footer>
+  <!-- FOOTER SECTION -->
+
+  <!-- JS -->
+  <script src="./js/all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    // Language translations (already provided in the HTML)
+    const translations = {
+      en: {
+        'language-toggle': 'English',
+        'nav-home': 'Home',
+        'nav-about': 'About',
+        'nav-services': 'Services',
+        'nav-contact': 'Contact',
+        'join-button': 'Join The Revolution',
+        'hamburger-footer': '© A movement by the people, for the people.',
+        'banner-title': 'Unite for a Transparent Future',
+        'banner-subtitle': 'Empowering every voice to stand against corruption.',
+        'banner-button': 'Join The Movement',
+        'motto-title': 'What\'s Our Motto?',
+        'motto-anonymity-title': 'Anonymity Above All',
+        'motto-anonymity-text': 'We protect the identity of every whistleblower. Your voice matters and your privacy is our duty.',
+        'motto-unmasking-title': 'Unmasking the Shadows',
+        'motto-unmasking-text': 'We uncover the hidden layers of corruption with vigilance, transparency, and people\'s power.',
+        'motto-accountability-title': 'Accountability Without Fear',
+        'motto-accountability-text': 'No act goes unnoticed. We stand together to ensure justice without compromise.',
+        'corruption-title': 'Rate of Corruption in BD',
+        'how-it-works-title': 'How It Works',
+        'how-it-works-submit-title': '1. Submit Complaint',
+        'how-it-works-submit-text': 'Use our secure, anonymous platform to submit details about corruption.',
+        'how-it-works-verify-title': '2. We Verify',
+        'how-it-works-verify-text': 'Our trusted agents verify the complaint and ensure it meets safety criteria.',
+        'how-it-works-action-title': '3. Take Action',
+        'how-it-works-action-text': 'The case is made public or sent to relevant bodies to take immediate action.',
+        'why-trust-us-title': 'Why Trust Us',
+        'why-trust-us-encryption-title': 'Military-Grade Encryption',
+        'why-trust-us-encryption-text': 'Your data is safe with our end-to-end encrypted complaint submission system.',
+        'why-trust-us-anonymity-title': 'Guaranteed Anonymity',
+        'why-trust-us-anonymity-text': 'We never reveal your identity — even we can’t see who you are.',
+        'why-trust-us-moderators-title': 'Trusted Moderators',
+        'why-trust-us-moderators-text': 'Our community and team carefully handle all data with neutrality and ethics.',
+        'why-trust-us-dashboard-title': 'Transparency Dashboard',
+        'why-trust-us-dashboard-text': 'View real-time updates on complaints, resolutions, and progress.',
+        'live-statistics-title': 'Live Statistics',
+        'live-statistics-complaints': 'Complaints Submitted',
+        'live-statistics-investigations': 'Investigations Underway',
+        'live-statistics-exposed': 'Exposed Cases',
+        'vanguard-title': 'Voices from the Vanguard',
+        'vanguard-subtitle': 'Real Voices, Real Change',
+        'vanguard-description': 'Hear from our dedicated field agents—ordinary people courageously fighting corruption. Every story is anonymous, genuine, and helps build a fairer future for all.',
+        'vanguard-review-1': 'Agent 1\'s review: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.',
+        'vanguard-review-2': 'Agent 2\'s review: Praesent commodo cursus magna, vel scelerisque nisl consectetur et.',
+        'vanguard-review-3': 'Agent 3\'s review: Curabitur blandit tempus porttitor. Integer posuere erat a ante venenatis dapibus.',
+        'success-stories-title': 'Success Stories',
+        'success-story-1-title': 'Exposing Local Fraud',
+        'success-story-1-text': 'An anonymous tip led to the exposure of a local government fraud, saving millions in public funds.',
+        'success-story-2-title': 'Corporate Accountability',
+        'success-story-2-text': 'A whistleblower\'s report uncovered unethical practices in a major corporation, leading to reforms.',
+        'success-story-3-title': 'Community Impact',
+        'success-story-3-text': 'Community reports helped shut down an illegal operation, improving local safety.',
+        'success-story-4-title': 'Policy Change',
+        'success-story-4-text': 'Public outcry from exposed corruption led to new anti-corruption laws.',
+        'success-story-5-title': 'Justice Served',
+        'success-story-5-text': 'A high-profile case was resolved thanks to anonymous submissions on our platform.',
+        'success-story-6-title': 'Fraud Uncovered',
+        'success-story-6-text': 'An anonymous report exposed financial misconduct in a public office.',
+        'success-story-7-title': 'Systemic Reform',
+        'success-story-7-text': 'A series of reports led to systemic changes in a corrupt institution.',
+        'success-story-8-title': 'Public Accountability',
+        'success-story-8-text': 'Exposed corruption in a public project ensured accountability.',
+        'success-story-9-title': 'Community Victory',
+        'success-story-9-text': 'Citizen reports stopped an illegal land grab, protecting local rights.',
+        'footer-about-title': 'About Us',
+        'footer-about-text': 'Committed to transparency and accountability, we fight corruption with integrity and innovation.',
+        'footer-links-title': 'Quick Links',
+        'footer-report': 'Report Corruption',
+        'footer-resources': 'Resources',
+        'footer-news': 'News & Updates',
+        'footer-contact': 'Contact Us',
+        'footer-contact-title': 'Contact',
+        'footer-email': 'info@anticorruption.org',
+        'footer-phone': '+1 (234) 567-890',
+        'footer-headquarters': 'Global Headquarters',
+        'footer-newsletter-title': 'Newsletter',
+        'footer-newsletter-text': 'Stay updated with our latest efforts against corruption.',
+        'footer-email-placeholder': 'Enter your email',
+        'footer-subscribe': 'Subscribe',
+        'footer-bottom': '© 2025 Anti-Corruption Initiative. All Rights Reserved.'
+      },
+      bn: {
+        'language-toggle': 'বাংলা',
+        'nav-home': 'হোম',
+        'nav-about': 'আমাদের সম্পর্কে',
+        'nav-services': 'সেবা',
+        'nav-contact': 'যোগাযোগ',
+        'join-button': 'বিপ্লবে যোগ দিন',
+        'hamburger-footer': '© জনগণের দ্বারা, জনগণের জন্য একটি আন্দোলন।',
+        'banner-title': 'স্বচ্ছ ভবিষ্যতের জন্য একত্রিত হোন',
+        'banner-subtitle': 'দুর্নীতির বিরুদ্ধে প্রতিটি কণ্ঠকে ক্ষমতায়ন করা।',
+        'banner-button': 'আন্দোলনে যোগ দিন',
+        'motto-title': 'আমাদের মূলমন্ত্র কী?',
+        'motto-anonymity-title': 'সর্বোপরি গোপনীয়তা',
+        'motto-anonymity-text': 'আমরা প্রতিটি হুইসলব্লোয়ারের পরিচয় রক্ষা করি। আপনার কণ্ঠ গুরুত্বপূর্ণ এবং আপনার গোপনীয়তা আমাদের কর্তব্য।',
+        'motto-unmasking-title': 'ছায়া উন্মোচন',
+        'motto-unmasking-text': 'আমরা সতর্কতা, স্বচ্ছতা এবং জনগণের শক্তির মাধ্যমে দুর্নীতির লুকানো স্তর উন্মোচন করি।',
+        'motto-accountability-title': 'ভয় ছাড়াই জবাবদিহিতা',
+        'motto-accountability-text': 'কোনো কাজ অলক্ষিত থাকে না। আমরা একসাথে ন্যায়বিচার নিশ্চিত করি।',
+        'corruption-title': 'বাংলাদেশে দুর্নীতির হার',
+        'how-it-works-title': 'কিভাবে এটি কাজ করে',
+        'how-it-works-submit-title': '১. অভিযোগ জমা দিন',
+        'how-it-works-submit-text': 'দুর্নীতির বিবরণ জমা দেওয়ার জন্য আমাদের নিরাপদ, গোপন প্ল্যাটফর্ম ব্যবহার করুন।',
+        'how-it-works-verify-title': '২. আমরা যাচাই করি',
+        'how-it-works-verify-text': 'আমাদের বিশ্বস্ত এজেন্টরা অভিযোগ যাচাই করে এবং নিরাপত্তা মানদণ্ড পূরণ করে।',
+        'how-it-works-action-title': '৩. পদক্ষেপ নিন',
+        'how-it-works-action-text': 'মামলাটি জনসমক্ষে প্রকাশিত হয় বা তাৎক্ষণিক পদক্ষেপের জন্য সংশ্লিষ্ট সংস্থার কাছে পাঠানো হয়।',
+        'why-trust-us-title': 'কেন আমাদ extinueস উপর ভরসা করবেন',
+        'why-trust-us-encryption-title': 'সামরিক-গ্রেড এনক্রিপশন',
+        'why-trust-us-encryption-text': 'আমাদের শেষ থেকে শেষ এনক্রিপ্টেড অভিযোগ জমা দেওয়ার সিস্টেমের সাথে আপনার ডেটা নিরাপদ।',
+        'why-trust-us-anonymity-title': 'গ্যারান্টিযুক্ত গোপনীয়তা',
+        'why-trust-us-anonymity-text': 'আমরা কখনো আপনার পরিচয় প্রকাশ করি না — এমনকি আমরাও জানি না আপনি কে।',
+        'why-trust-us-moderators-title': 'বিশ্বস্ত মডারেটর',
+        'why-trust-us-moderators-text': 'আমাদের সম্প্রদায় এবং দল নিরপেক্ষতা এবং নীতিশাস্ত্রের সাথে সমস্ত ডেটা সাবধানে পরিচালনা করে।',
+        'why-trust-us-dashboard-title': 'স্বচ্ছতা ড্যাশবোর্ড',
+        'why-trust-us-dashboard-text': 'অভিযোগ, সমাধান এবং অগ্রগতির রিয়েল-টাইম আপডেট দেখুন।',
+        'live-statistics-title': 'লাইভ পরিসংখ্যান',
+        'live-statistics-complaints': 'অভিযোগ জমা দেওয়া হয়েছে',
+        'live-statistics-investigations': 'তদন্ত চলছে',
+        'live-statistics-exposed': 'প্রকাশিত মামলা',
+        'vanguard-title': 'ভ্যানগার্ড থেকে কণ্ঠস্বর',
+        'vanguard-subtitle': 'প্রকৃত কণ্ঠ, প্রকৃত পরিবর্তন',
+        'vanguard-description': 'আমাদের নিবেদিত ফিল্ড এজেন্টদের কাছ থেকে শুনুন—সাধারণ মানুষ যারা সাহসের সাথে দুর্নীতির বিরুদ্ধে লড়াই করছে। প্রতিটি গল্প গোপন, প্রকৃত এবং সকলের জন্য একটি ন্যায্য ভবিষ্যত গড়ে তুলতে সাহায্য করে।',
+        'vanguard-review-1': 'এজেন্ট ১-এর পর্যালোচনা: লরেম ইপসাম ডলর সিট আমেট, কনসেকটেটুর অ্যাডিপিসিং এলিট। সেড ডু ইউসমড টেম্পর ইনসিডিডান্ট।',
+        'vanguard-review-2': 'এজেন্ট ২-এর পর্যালোচনা: প্রিসেন্ট কমোডো কোর্সাস ম্যাগনা, ভেল স্কেলেরিস্ক নিসল কনসেকটেটুর এট।',
+        'vanguard-review-3': 'এজেন্ট ৩-এর পর্যালোচনা: কুরাবিতুর ব্লান্ডিট টেম্পাস পোর্টিটর। ইন্টিজার পোসুয়ের এরাট এ অ্যান্টে ভেনেনাটিস ড্যাপিবাস।',
+        'success-stories-title': 'সাফল্যের গল্প',
+        'success-story-1-title': 'স্থানীয় জালিয়াতি প্রকাশ',
+        'success-story-1-text': 'একটি গোপন তথ্য স্থানীয় সরকারি জালিয়াতি প্রকাশের দিকে নিয়ে যায়, লক্ষ লক্ষ সরকারি তহবিল সংরক্ষণ করে।',
+        'success-story-2-title': 'কর্পোরেট জবাবদিহিতা',
+        'success-story-2-text': 'একটি হুইসলব্লোয়ারের প্রতিবেদন একটি বড় কর্পোরেশনে অনৈতিক কার্যকলাপ উন্মোচন করে, সংস্কারের দিকে নিয়ে যায়।',
+        'success-story-3-title': 'সম্প্রদায়ের প্রভাব',
+        'success-story-3-text': 'সম্প্রদায়ের প্রতিবেদনগুলি একটি অবৈধ কার্যকলাপ বন্ধ করতে সাহায্য করে, স্থানীয় নিরাপত্তা উন্নত করে।',
+        'success-story-4-title': 'নীতি পরিবর্তন',
+        'success-story-4-text': 'প্রকাশিত দুর্নীতির জনসাধারণের ক্ষোভ নতুন দুর্নীতি-বিরোধী আইনের দিকে নিয়ে যায়।',
+        'success-story-5-title': 'ন্যায়বিচার প্রতিষ্ঠিত',
+        'success-story-5-text': 'আমাদের প্ল্যাটফর্মে গোপন জমা দেওয়ার মাধ্যমে একটি উচ্চ-প্রোফাইল মামলা সমাধান করা হয়।',
+        'success-story-6-title': 'জালিয়াতি উন্মোচিত',
+        'success-story-6-text': 'একটি গোপন প্রতিবেদন একটি সরকারি দপ্তরে আর্থিক অনিয়ম উন্মোচন করে।',
+        'success-story-7-title': 'প্রাতিষ্ঠানিক সংস্কার',
+        'success-story-7-text': 'একাধিক প্রতিবেদন একটি দুর্নীতিগ্রস্ত প্রতিষ্ঠানে প্রাতিষ্ঠানিক পরিবর্তনের দিকে নিয়ে যায়।',
+        'success-story-8-title': 'জনসাধারণের জবাবদিহিতা',
+        'success-story-8-text': 'একটি সরকারি প্রকল্পে প্রকাশিত দুর্নীতি জবাবদিহিতা নিশ্চিত করে।',
+        'success-story-9-title': 'সম্প্রদায়ের বিজয়',
+        'success-story-9-text': 'নাগরিক প্রতিবেদনগুলি একটি অবৈধ জমি দখল বন্ধ করে, স্থানীয় অধিকার রক্ষা করে।',
+        'footer-about-title': 'আমাদের সম্পর্কে',
+        'footer-about-text': 'স্বচ্ছতা এবং জবাবদিহিতার প্রতি প্রতিশ্রুতিবদ্ধ, আমরা সততা এবং উদ্ভাবনের সাথে দুর্নীতির বিরুদ্ধে লড়াই করি।',
+        'footer-links-title': 'দ্রুত লিঙ্ক',
+        'footer-report': 'দুর্নীতির প্রতিবেদন',
+        'footer-resources': 'সম্পদ',
+        'footer-news': 'খবর ও আপডেট',
+        'footer-contact': 'যোগাযোগ করুন',
+        'footer-contact-title': 'যোগাযোগ',
+        'footer-email': 'info@anticorruption.org',
+        'footer-phone': '+১ (২৩৪) ৫৬৭-৮৯০',
+        'footer-headquarters': 'বৈশ্বিক সদর দপ্তর',
+        'footer-newsletter-title': 'নিউজলেটার',
+        'footer-newsletter-text': 'দুর্নীতির বিরুদ্ধে আমাদের সর্বশেষ প্রচেষ্টার সাথে আপডেট থাকুন।',
+        'footer-email-placeholder': 'আপনার ইমেল প্রবেশ করান',
+        'footer-subscribe': 'সাবস্ক্রাইব করুন',
+        'footer-bottom': '© ২০২৫ দুর্নীতি বিরোধী উদ্যোগ। সর্বস্বত্ব সংরক্ষিত।'
+      }
+    };
+
+    // Language toggle functionality
+    document.addEventListener('DOMContentLoaded', () => {
+      const desktopToggle = document.getElementById('language-toggle-desktop');
+      const mobileToggle = document.getElementById('language-toggle-mobile');
+      let currentLanguage = localStorage.getItem('language') || 'en';
+
+      // Function to update page content based on language
+      const updateLanguage = (lang) => {
+        // Update all elements with data-translate attributes
+        document.querySelectorAll('[data-translate]').forEach(element => {
+          const key = element.getAttribute('data-translate');
+          if (translations[lang][key]) {
+            // Handle placeholder attributes for inputs
+            if (element.tagName === 'INPUT' && element.hasAttribute('placeholder')) {
+              element.setAttribute('placeholder', translations[lang][key]);
+            } else {
+              element.textContent = translations[lang][key];
+            }
+          }
+        });
+
+        // Update button texts
+        desktopToggle.textContent = translations[lang]['language-toggle'];
+        mobileToggle.textContent = lang === 'en' ? 'বাংলা' : 'English';
+
+        // Update HTML lang attribute
+        document.documentElement.lang = lang;
+
+        // Save language preference
+        localStorage.setItem('language', lang);
+      };
+
+      // Initialize language on page load
+      updateLanguage(currentLanguage);
+
+      // Add event listeners to toggle buttons
+      desktopToggle.addEventListener('click', () => {
+        currentLanguage = currentLanguage === 'en' ? 'bn' : 'en';
+        updateLanguage(currentLanguage);
+      });
+
+      mobileToggle.addEventListener('click', () => {
+        currentLanguage = currentLanguage === 'en' ? 'bn' : 'en';
+        updateLanguage(currentLanguage);
+      });
+
+      // Existing scroll header logic
+      let lastScrollTop = 0;
+      const header = document.getElementById('sticky-header');
+
+      window.addEventListener('scroll', function () {
+        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        if (scrollTop > lastScrollTop) {
+          header.style.transform = 'translateY(-100%)';
+        } else {
+          header.style.transform = 'translateY(0)';
+        }
+        lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+      });
+
+      // Existing hamburger menu logic
+      const hamburgerBtn = document.getElementById('hamburger-btn');
+      const hamburgerMenu = document.getElementById('hamburger-menu');
+      const closeBtn = document.getElementById('close-btn');
+
+      hamburgerBtn.addEventListener('click', () => {
+        hamburgerMenu.classList.remove('translate-x-full');
+        hamburgerMenu.classList.add('translate-x-0');
+        document.body.classList.add('overflow-hidden');
+      });
+
+      closeBtn.addEventListener('click', () => {
+        hamburgerMenu.classList.remove('translate-x-0');
+        hamburgerMenu.classList.add('translate-x-full');
+        document.body.classList.remove('overflow-hidden');
+      });
+
+      document.addEventListener('click', function (event) {
+        const isClickInsideMenu = hamburgerMenu.contains(event.target);
+        const isClickOnButton = hamburgerBtn.contains(event.target);
+        if (!isClickInsideMenu && !isClickOnButton) {
+          hamburgerMenu.classList.remove('translate-x-0');
+          hamburgerMenu.classList.add('translate-x-full');
+          document.body.classList.remove('overflow-hidden');
+        }
+      });
+
+      // Existing canvas animation logic
+      const canvas = document.getElementById('bubbleCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const particleCount = 100;
+      const mouse = { x: null, y: null, radius: 100 };
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.x;
+        mouse.y = e.y;
+      });
+
+      window.addEventListener('touchmove', (e) => {
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+      });
+
+      window.addEventListener('mouseout', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.size = Math.random() * 5 + 1;
+          this.density = Math.random() * 30 + 1;
+          this.color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+          this.baseX = this.x;
+          this.baseY = this.y;
+          this.velocity = Math.random() * 0.2 - 0.1;
+          this.angle = 0;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.fillStyle = this.color;
+          ctx.fill();
+        }
+
+        update() {
+          this.angle += this.velocity;
+          this.baseX += Math.cos(this.angle) * 0.5;
+          this.baseY += Math.sin(this.angle) * 0.5;
+
+          if (mouse.x && mouse.y) {
+            const dx = mouse.x - this.x;
+            const dy = mouse.y - this.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < mouse.radius) {
+              const forceDirectionX = dx / distance;
+              const forceDirectionY = dy / distance;
+              const force = (mouse.radius - distance) / mouse.radius * 2;
+              this.x -= forceDirectionX * force * this.density;
+              this.y -= forceDirectionY * force * this.density;
+            } else {
+              if (this.x !== this.baseX) {
+                const dx = this.x - this.baseX;
+                this.x -= dx / 10;
+              }
+              if (this.y !== this.baseY) {
+                const dy = this.y - this.baseY;
+                this.y -= dy / 10;
+              }
+            }
+          } else {
+            if (this.x !== this.baseX) {
+              const dx = this.x - this.baseX;
+              this.x -= dx / 10;
+            }
+            if (this.y !== this.baseY) {
+              const dy = this.y - this.baseY;
+              this.y -= dy / 10;
+            }
+          }
+
+          this.draw();
+        }
+      }
+
+      function init() {
+        for (let i = 0; i < particleCount; i++) {
+          particles.push(new Particle());
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+        }
+        connect();
+        requestAnimationFrame(animate);
+      }
+
+      function connect() {
+        for (let a = 0; a < particles.length; a++) {
+          for (let b = a; b < particles.length; b++) {
+            const dx = particles[a].x - particles[b].x;
+            const dy = particles[a].y - particles[b].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance < 100) {
+              ctx.strokeStyle = `rgba(255, 255, 255, ${1 - distance / 100})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(particles[a].x, particles[a].y);
+              ctx.lineTo(particles[b].x, particles[b].y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      init();
+      animate();
+
+      // Existing glare card effect
+      const cards = document.querySelectorAll('.glare-card');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = (y - centerY) / 20;
+          const rotateY = (centerX - x) / 20;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+          const glare = card.querySelector('::before');
+          if (glare) {
+            card.querySelector('::before').style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255, 255, 255, 0.3), transparent 70%)`;
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+          card.querySelector('::before').style.background = 'radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), transparent 70%)';
+        });
+      });
+
+      // Existing ApexCharts configuration
+      const options = {
+        chart: {
+          type: 'radar',
+          height: '100%',
+          toolbar: { show: false },
+          background: 'transparent',
+        },
+        series: [{
+          name: currentLanguage === 'en' ? 'CPI Score' : 'সিপিআই স্কোর',
+          data: [27, 25, 21, 18, 20, 23]
+        }],
+        stroke: {
+          width: 3,
+          colors: ['#FFD700']
+        },
+        fill: {
+          opacity: 0.25,
+          colors: ['#FFD700']
+        },
+        markers: {
+          size: 5,
+          colors: ['#FFD700'],
+          strokeColor: '#fff',
+          strokeWidth: 2,
+        },
+        labels: ['2019', '2020', '2021', '2022', '2023', '2024'],
+        yaxis: {
+          max: 30,
+          min: 0,
+          tickAmount: 6,
+          show: true,
+          labels: {
+            style: { colors: '#fff' }
+          }
+        },
+        xaxis: {
+          labels: {
+            style: { colors: '#fff' }
+          }
+        },
+        tooltip: {
+          theme: 'dark',
+          style: {
+            fontSize: '14px'
+          }
+        },
+        legend: {
+          labels: {
+            colors: '#fff',
+            useSeriesColors: false
+          }
+        },
+        responsive: [
+          {
+            breakpoint: 640,
+            options: {
+              chart: {
+                height: 350,
+              },
+            }
+          }
+        ]
+      };
+
+      const chart = new ApexCharts(document.querySelector("#corruptionChart"), options);
+      chart.render();
+
+      // Update chart language when language changes
+      const updateChartLanguage = (lang) => {
+        chart.updateOptions({
+          series: [{
+            name: lang === 'en' ? 'CPI Score' : 'সিপিআই স্কোর',
+            data: [27, 25, 21, 18, 20, 23]
+          }]
+        });
+      };
+
+      // Call updateChartLanguage when language changes
+      desktopToggle.addEventListener('click', () => {
+        updateChartLanguage(currentLanguage);
+      });
+      mobileToggle.addEventListener('click', () => {
+        updateChartLanguage(currentLanguage);
+      });
+
+      // Existing counter animation
+      const counters = [
+        { id: "complaintsCount", end: 250 },
+        { id: "investigationsCount", end: 87 },
+        { id: "exposedCount", end: 12 },
+      ];
+
+      counters.forEach(counter => {
+        const el = document.getElementById(counter.id);
+        let count = 0;
+        const update = () => {
+          if (count < counter.end) {
+            count += Math.ceil(counter.end / 50);
+            if (count > counter.end) count = counter.end;
+            el.innerText = count + "+";
+            requestAnimationFrame(update);
+          }
+        };
+        update();
+      });
+
+      // Existing Swiper configurations
+      const vanguardSwiper = new Swiper(".mySwiper", {
+        effect: "coverflow",
+        grabCursor: true,
+        centeredSlides: true,
+        slidesPerView: "auto",
+        initialSlide: 1,
+        coverflowEffect: {
+          rotate: 50,
+          stretch: 0,
+          depth: 100,
+          modifier: 1,
+          slideShadows: true,
+        },
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+      });
+
+      const successSwiper = new Swiper(".successSwiper", {
+        slidesPerView: 2,
+        spaceBetween: 10,
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        breakpoints: {
+          768: {
+            slidesPerView: 4,
+            spaceBetween: 40,
+          },
+        },
+      });
+    });
+  </script>
+</body>
+
+</html>
